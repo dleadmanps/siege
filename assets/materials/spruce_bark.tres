@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/wood/pine_bark_albedo.png" id="1_eyygs"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood/pine_bark_normal.png" id="2_x0mu5"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood/pine_bark_rough.png" id="3_0nkqf"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.62, 0.55, 0.5, 1)
+albedo_texture = ExtResource("1_eyygs")
+roughness_texture = ExtResource("3_0nkqf")
+normal_enabled = true
+normal_texture = ExtResource("2_x0mu5")

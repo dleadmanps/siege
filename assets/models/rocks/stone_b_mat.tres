@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/rocks/river_rock_albedo.jpg" id="1_mshm0"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/stone_b_normal.png" id="2_uaegn"]
+
+[resource]
+resource_name = "stone_b"
+albedo_color = Color(0.74, 0.8, 0.98, 1)
+albedo_texture = ExtResource("1_mshm0")
+normal_enabled = true
+normal_scale = 1.1
+normal_texture = ExtResource("2_uaegn")
+ao_enabled = true
+ao_light_affect = 0.3
+texture_filter = 5

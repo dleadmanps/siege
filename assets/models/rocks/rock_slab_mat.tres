@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/models/rocks/rock.gdshader" id="1_80imx"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/rock_slab_albedo.jpg" id="2_8a58q"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/rock_slab_arm.jpg" id="3_wonjm"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/rock_slab_normal.png" id="4_vjopt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_80imx")
+shader_parameter/albedo_tex = ExtResource("2_8a58q")
+shader_parameter/normal_tex = ExtResource("4_vjopt")
+shader_parameter/arm_tex = ExtResource("3_wonjm")
+shader_parameter/tint = Color(1, 0.99, 0.97, 1)
+shader_parameter/saturation = 0.6
+shader_parameter/brightness = 0.92
+shader_parameter/normal_strength = null
+shader_parameter/ao_strength = null
+shader_parameter/roughness_scale = null
+shader_parameter/roughness_floor = null
+shader_parameter/wet_level = null
+shader_parameter/wet_band = null
+shader_parameter/wet_darken = 0.55
+shader_parameter/wet_roughness = null
+shader_parameter/base_grime = null

@@ -1,0 +1,537 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DAssets" path="res://world/terrain_assets.tres" id="1_0rl1p"]
+[ext_resource type="Shader" path="res://world/water.gdshader" id="2_ok6jj"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/water_noise.png" id="3_facbu"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/water_normal.png" id="4_b1qrp"]
+[ext_resource type="Script" path="res://world/river.gd" id="5_come4"]
+[ext_resource type="Script" path="res://world/village_collision.gd" id="6_h8e4i"]
+[ext_resource type="Script" path="res://world/destructible.gd" id="7_4lmeg"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/mill.glb" id="8_0cp0l"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/fractured/mill.glb" id="9_d2t1y"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/inn.glb" id="10_gngh3"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/fractured/inn.glb" id="11_0n3wm"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/house_porch.glb" id="12_qnost"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/fractured/house_porch.glb" id="13_wnkbs"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/house_small.glb" id="14_f6a44"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/fractured/house_small.glb" id="15_0cbny"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/storehouse.glb" id="16_hrvbo"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/fractured/storehouse.glb" id="17_uypp3"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/barn.glb" id="18_blkrb"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/fractured/barn.glb" id="19_abqjc"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/bridge.glb" id="20_6iyjs"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/fence.glb" id="21_4w656"]
+[ext_resource type="PackedScene" path="res://assets/models/water_wheel.glb" id="22_e71vb"]
+[ext_resource type="Script" path="res://world/water_wheel.gd" id="23_rnkwl"]
+[ext_resource type="Script" path="res://world/trebuchet.gd" id="24_vke2r"]
+[ext_resource type="PackedScene" path="res://assets/models/trebuchet.glb" id="25_uit24"]
+[ext_resource type="PackedScene" path="res://assets/models/camp/ballast_stack.glb" id="26_ruth0"]
+[ext_resource type="PackedScene" path="res://assets/models/camp/crates.glb" id="27_rm4vd"]
+[ext_resource type="PackedScene" path="res://assets/models/camp/banner.glb" id="28_pjyto"]
+[ext_resource type="PackedScene" path="res://assets/models/camp/tent.glb" id="29_sm6fg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rocks/stone_a_mesh.tres" id="30_b17eg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rocks/stone_b_mesh.tres" id="31_ntx8l"]
+[ext_resource type="PackedScene" path="res://assets/models/camp/soldier.glb" id="32_uatky"]
+[ext_resource type="Script" path="res://world/soldier.gd" id="33_rqtf5"]
+[ext_resource type="Script" path="res://world/player.gd" id="34_1vm84"]
+[ext_resource type="Script" path="res://world/siege_game.gd" id="35_wu3dr"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_cyx1q"]
+_shader_parameters = {
+&"auto_base_texture": 6,
+&"auto_height_reduction": 0.35,
+&"auto_overlay_texture": 0,
+&"auto_shader": null,
+&"auto_slope": 2.6,
+&"bias_distance": null,
+&"blend_sharpness": 0.9,
+&"depth_blur": null,
+&"displacement": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null,
+&"world_background_noise": null,
+&"world_noise_fragment_normals": null,
+&"world_noise_height": null,
+&"world_noise_lod_distance": null,
+&"world_noise_max_octaves": null,
+&"world_noise_min_octaves": null,
+&"world_noise_offset": null,
+&"world_noise_scale": null
+}
+world_background = 2
+auto_shader_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0dhbp"]
+render_priority = 0
+shader = ExtResource("2_ok6jj")
+shader_parameter/curve = null
+shader_parameter/curve_phase = null
+shader_parameter/half_width = null
+shader_parameter/flow_speed = null
+shader_parameter/flow_cycle = null
+shader_parameter/wave_height = null
+shader_parameter/wave_fade_start = null
+shader_parameter/wave_fade_end = null
+shader_parameter/deep_color = null
+shader_parameter/shallow_tint = null
+shader_parameter/absorption = null
+shader_parameter/scatter = null
+shader_parameter/foam_color = null
+shader_parameter/foam_distance = null
+shader_parameter/normal_strength = null
+shader_parameter/refraction = null
+shader_parameter/ssr_strength = null
+shader_parameter/sun_dir = null
+shader_parameter/sun_color = null
+shader_parameter/sun_energy = null
+shader_parameter/sparkle = null
+shader_parameter/glow_dir = null
+shader_parameter/glow_color = null
+shader_parameter/glow_energy = null
+shader_parameter/normal_tex = ExtResource("4_b1qrp")
+shader_parameter/noise_tex = ExtResource("3_facbu")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jx0wj"]
+material = SubResource("ShaderMaterial_0dhbp")
+size = Vector2(120, 1024)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kkkcx"]
+sky_top_color = Color(0.33, 0.5, 0.72, 1)
+sky_horizon_color = Color(0.72, 0.77, 0.8, 1)
+ground_bottom_color = Color(0.2, 0.22, 0.2, 1)
+ground_horizon_color = Color(0.72, 0.77, 0.8, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="Sky_34ol3"]
+sky_material = SubResource("ProceduralSkyMaterial_kkkcx")
+
+[sub_resource type="Environment" id="Environment_c2n8d"]
+background_mode = 2
+sky = SubResource("Sky_34ol3")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.4
+fog_enabled = true
+fog_light_color = Color(0.68, 0.74, 0.8, 1)
+fog_density = 0.0016
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wy5fy"]
+radius = 0.35
+height = 1.8
+
+[node name="Main" type="Node3D" unique_id=78890253]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1034429081]
+data_directory = "res://world/terrain_data"
+material = SubResource("Terrain3DMaterial_cyx1q")
+assets = ExtResource("1_0rl1p")
+tessellation_level = 2
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="River" type="MeshInstance3D" parent="." unique_id=9614765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.1, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_jx0wj")
+script = ExtResource("5_come4")
+
+[node name="Village" type="Node3D" parent="." unique_id=1519398063]
+script = ExtResource("6_h8e4i")
+
+[node name="mill_0" type="Node3D" parent="Village" unique_id=1888016097]
+transform = Transform3D(0.96833044, 0, 0.249672, 0, 1, 0, -0.249672, 0, 0.96833044, 17.68227, 11.1, -2.5716217)
+script = ExtResource("7_4lmeg")
+display_name = "the mill"
+
+[node name="Intact" type="Node3D" parent="Village/mill_0" unique_id=631808708 instance=ExtResource("8_0cp0l")]
+
+[node name="Chunks" type="Node3D" parent="Village/mill_0" unique_id=1841389581 instance=ExtResource("9_d2t1y")]
+
+[node name="inn_1" type="Node3D" parent="Village" unique_id=537503125]
+transform = Transform3D(0.36059344, 0, -0.9327231, 0, 1, 0, 0.9327231, 0, 0.36059344, 30.846743, 11.39525, -47.341957)
+script = ExtResource("7_4lmeg")
+display_name = "the inn"
+
+[node name="Intact" type="Node3D" parent="Village/inn_1" unique_id=361883287 instance=ExtResource("10_gngh3")]
+
+[node name="Chunks" type="Node3D" parent="Village/inn_1" unique_id=305781982 instance=ExtResource("11_0n3wm")]
+
+[node name="house_porch_2" type="Node3D" parent="Village" unique_id=1789747151]
+transform = Transform3D(0.124289684, 0, -0.992246, 0, 1, 0, 0.992246, 0, 0.124289684, 44.6847, 11.571234, 17.898441)
+script = ExtResource("7_4lmeg")
+display_name = "a porch house"
+
+[node name="Intact" type="Node3D" parent="Village/house_porch_2" unique_id=325708928 instance=ExtResource("12_qnost")]
+
+[node name="Chunks" type="Node3D" parent="Village/house_porch_2" unique_id=1063743548 instance=ExtResource("13_wnkbs")]
+
+[node name="house_small_3" type="Node3D" parent="Village" unique_id=1749273085]
+transform = Transform3D(0.26943484, 0, -0.9630186, 0, 1, 0, 0.9630186, 0, 0.26943484, 49.00565, 11.847631, -15.85513)
+script = ExtResource("7_4lmeg")
+display_name = "a cottage"
+
+[node name="Intact" type="Node3D" parent="Village/house_small_3" unique_id=471631520 instance=ExtResource("14_f6a44")]
+
+[node name="Chunks" type="Node3D" parent="Village/house_small_3" unique_id=620517735 instance=ExtResource("15_0cbny")]
+
+[node name="house_porch_4" type="Node3D" parent="Village" unique_id=744197236]
+transform = Transform3D(0.32873866, 0, -0.94442093, 0, 1, 0, 0.94442093, 0, 0.32873866, 14.195879, 11.503218, -74.1909)
+script = ExtResource("7_4lmeg")
+display_name = "a porch house"
+
+[node name="Intact" type="Node3D" parent="Village/house_porch_4" unique_id=1005568205 instance=ExtResource("12_qnost")]
+
+[node name="Chunks" type="Node3D" parent="Village/house_porch_4" unique_id=29379879 instance=ExtResource("13_wnkbs")]
+
+[node name="storehouse_5" type="Node3D" parent="Village" unique_id=2009933224]
+transform = Transform3D(0.124289684, 0, -0.992246, 0, 1, 0, 0.992246, 0, 0.124289684, 61.55288, 12.500601, 15.785517)
+script = ExtResource("7_4lmeg")
+display_name = "the storehouse"
+
+[node name="Intact" type="Node3D" parent="Village/storehouse_5" unique_id=626978098 instance=ExtResource("16_hrvbo")]
+
+[node name="Chunks" type="Node3D" parent="Village/storehouse_5" unique_id=365745177 instance=ExtResource("17_uypp3")]
+
+[node name="barn_6" type="Node3D" parent="Village" unique_id=1214105434]
+transform = Transform3D(-0.028424531, 0, -0.99959594, 0, 1, 0, 0.99959594, 0, -0.028424531, 61.19145, 12.463093, 53.364376)
+script = ExtResource("7_4lmeg")
+display_name = "the barn"
+
+[node name="Intact" type="Node3D" parent="Village/barn_6" unique_id=963353824 instance=ExtResource("18_blkrb")]
+
+[node name="Chunks" type="Node3D" parent="Village/barn_6" unique_id=869302002 instance=ExtResource("19_abqjc")]
+
+[node name="house_small_7" type="Node3D" parent="Village" unique_id=1496784983]
+transform = Transform3D(0.058754757, 0, 0.9982724, 0, 1, 0, -0.9982724, 0, 0.058754757, -18.182953, 12.537053, 60.178604)
+script = ExtResource("7_4lmeg")
+display_name = "a cottage"
+
+[node name="Intact" type="Node3D" parent="Village/house_small_7" unique_id=1775944412 instance=ExtResource("14_f6a44")]
+
+[node name="Chunks" type="Node3D" parent="Village/house_small_7" unique_id=1530929820 instance=ExtResource("15_0cbny")]
+
+[node name="house_porch_8" type="Node3D" parent="Village" unique_id=561188163]
+transform = Transform3D(-0.112445615, 0, 0.9936579, 0, 1, 0, -0.9936579, 0, -0.112445615, -22.599041, 10.859936, 27.935596)
+script = ExtResource("7_4lmeg")
+display_name = "a porch house"
+
+[node name="Intact" type="Node3D" parent="Village/house_porch_8" unique_id=1631748931 instance=ExtResource("12_qnost")]
+
+[node name="Chunks" type="Node3D" parent="Village/house_porch_8" unique_id=833973764 instance=ExtResource("13_wnkbs")]
+
+[node name="Bridge" type="Node3D" parent="Village" unique_id=1731619927 instance=ExtResource("20_6iyjs")]
+transform = Transform3D(0.9997139, 0, 0.023918012, 0, 1, 0, -0.023918012, 0, 0.9997139, 13.2535515, 10.15, 40)
+
+[node name="Fence" type="Node3D" parent="Village" unique_id=1149460191 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.21765193, 0, 0.9760265, 0, 1, 0, -0.9760265, 0, -0.21765193, 33.747818, 10.655239, 0.5151706)
+
+[node name="Fence2" type="Node3D" parent="Village" unique_id=2026303319 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.20078364, 0, 0.9796356, 0, 1, 0, -0.9796356, 0, -0.20078364, 34.48078, 10.637407, 3.9402514)
+
+[node name="Fence3" type="Node3D" parent="Village" unique_id=502888637 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.18348776, 0, 0.983022, 0, 1, 0, -0.983022, 0, -0.18348776, 35.153595, 10.731762, 7.37611)
+
+[node name="Fence4" type="Node3D" parent="Village" unique_id=291617478 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.16588132, 0, 0.98614573, 0, 1, 0, -0.98614573, 0, -0.16588132, 35.764633, 11.269697, 10.81979)
+
+[node name="Fence5" type="Node3D" parent="Village" unique_id=429597795 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.331933, 0, 0.943303, 0, 1, 0, -0.943303, 0, -0.331933, 25.312311, 10.817376, -28.364712)
+
+[node name="Fence6" type="Node3D" parent="Village" unique_id=1489115908 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.3224728, 0, 0.94657874, 0, 1, 0, -0.94657874, 0, -0.3224728, 26.433998, 10.632606, -25.126316)
+
+[node name="Fence7" type="Node3D" parent="Village" unique_id=1266421539 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.31191552, 0, 0.95010984, 0, 1, 0, -0.95010984, 0, -0.31191552, 27.52671, 10.676182, -21.860271)
+
+[node name="Fence8" type="Node3D" parent="Village" unique_id=1344388797 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.30030602, 0, 0.95384294, 0, 1, 0, -0.95384294, 0, -0.30030602, 28.585741, 10.658109, -18.56771)
+
+[node name="Fence9" type="Node3D" parent="Village" unique_id=893394298 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.08905807, 0, 0.99602646, 0, 1, 0, -0.99602646, 0, -0.08905807, 37.68378, 11.423537, 25.755737)
+
+[node name="Fence10" type="Node3D" parent="Village" unique_id=1317592162 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.07192765, 0, 0.9974099, 0, 1, 0, -0.9974099, 0, -0.07192765, 37.960808, 10.885945, 29.187422)
+
+[node name="Fence11" type="Node3D" parent="Village" unique_id=806656290 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.055284955, 0, 0.9984706, 0, 1, 0, -0.9984706, 0, -0.055284955, 38.178616, 10.619299, 32.60682)
+
+[node name="Fence12" type="Node3D" parent="Village" unique_id=572753067 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.34569567, 0, 0.9383467, 0, 1, 0, -0.9383467, 0, -0.34569567, 10.717668, 11.429498, -66.71153)
+
+[node name="Fence13" type="Node3D" parent="Village" unique_id=643795363 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.35216495, 0, 0.93593794, 0, 1, 0, -0.93593794, 0, -0.35216495, 11.774376, 10.905277, -63.874557)
+
+[node name="Fence14" type="Node3D" parent="Village" unique_id=1153990123 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.35729954, 0, 0.9339898, 0, 1, 0, -0.9339898, 0, -0.35729954, 12.8639145, 10.364078, -61.003952)
+
+[node name="Fence15" type="Node3D" parent="Village" unique_id=650926436 instance=ExtResource("21_4w656")]
+transform = Transform3D(-0.3611064, 0, 0.9325246, 0, 1, 0, -0.9325246, 0, -0.3611064, 13.982072, 10.503362, -58.099884)
+
+[node name="WaterWheel" type="Node3D" parent="." unique_id=613268012 instance=ExtResource("22_e71vb")]
+transform = Transform3D(0.96833044, 0, 0.249672, 0, 1, 0, -0.249672, 0, 0.96833044, 12.9858675, 11.1, -1.3607125)
+script = ExtResource("23_rnkwl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1928942448]
+environment = SubResource("Environment_c2n8d")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1663246658]
+transform = Transform3D(-0.64278764, -0.47162408, 0.6036513, 0, 0.7880108, 0.6156615, -0.76604444, 0.39573961, -0.5065236, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.3
+shadow_enabled = true
+directional_shadow_max_distance = 350.0
+
+[node name="SiegeCamp" type="Node3D" parent="." unique_id=1980431559]
+
+[node name="Trebuchet" type="Node3D" parent="SiegeCamp" unique_id=1327917084]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 38, 11.5885105, 300)
+script = ExtResource("24_vke2r")
+
+[node name="Model" type="Node3D" parent="SiegeCamp/Trebuchet" unique_id=257289041 instance=ExtResource("25_uit24")]
+
+[node name="ballast_stack" type="Node3D" parent="SiegeCamp" unique_id=1843963055 instance=ExtResource("26_ruth0")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 30.335793, 11.53851, 299.85883)
+metadata/solid = true
+
+[node name="crates" type="Node3D" parent="SiegeCamp" unique_id=1555239121 instance=ExtResource("27_rm4vd")]
+transform = Transform3D(0.8715653, 0, 0.49027944, 0, 1, 0, -0.49027944, 0, 0.8715653, 30.627235, 11.53851, 314.9212)
+metadata/solid = true
+
+[node name="crates2" type="Node3D" parent="SiegeCamp" unique_id=298889317 instance=ExtResource("27_rm4vd")]
+transform = Transform3D(0.77277803, 0, -0.63467634, 0, 1, 0, 0.63467634, 0, 0.77277803, 50.725353, 11.53851, 314.6651)
+metadata/solid = true
+
+[node name="crates3" type="Node3D" parent="SiegeCamp" unique_id=1669410846 instance=ExtResource("27_rm4vd")]
+transform = Transform3D(0.25552043, 0, 0.96680367, 0, 1, 0, -0.96680367, 0, 0.25552043, 25.402695, 11.53851, 295.38394)
+metadata/solid = true
+
+[node name="banner" type="Node3D" parent="SiegeCamp" unique_id=743285228 instance=ExtResource("28_pjyto")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 35.88405, 11.53851, 321.37225)
+metadata/solid = true
+
+[node name="banner2" type="Node3D" parent="SiegeCamp" unique_id=20924139 instance=ExtResource("28_pjyto")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 44.827248, 11.53851, 320.36267)
+metadata/solid = true
+
+[node name="banner3" type="Node3D" parent="SiegeCamp" unique_id=1740870784 instance=ExtResource("28_pjyto")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 26.492682, 11.53851, 287.21008)
+metadata/solid = true
+
+[node name="tent" type="Node3D" parent="SiegeCamp" unique_id=428109505 instance=ExtResource("29_sm6fg")]
+transform = Transform3D(0.91615736, 0, 0.40081874, 0, 1, 0, -0.40081874, 0, 0.91615736, 27.004877, 11.53851, 327.40634)
+metadata/solid = true
+
+[node name="tent2" type="Node3D" parent="SiegeCamp" unique_id=1859942174 instance=ExtResource("29_sm6fg")]
+transform = Transform3D(0.4425013, 0, 0.89676785, 0, 1, 0, -0.89676785, 0, 0.4425013, 36.50894, 11.53851, 331.3652)
+metadata/solid = true
+
+[node name="tent3" type="Node3D" parent="SiegeCamp" unique_id=1333417887 instance=ExtResource("29_sm6fg")]
+transform = Transform3D(-0.5155196, 0, 0.85687774, 0, 1, 0, -0.85687774, 0, -0.5155196, 46.109306, 11.53851, 327.26242)
+metadata/solid = true
+
+[node name="tent4" type="Node3D" parent="SiegeCamp" unique_id=1172242910 instance=ExtResource("29_sm6fg")]
+transform = Transform3D(0.75678855, 0, 0.65365976, 0, 1, 0, -0.65365976, 0, 0.75678855, 55.613373, 12.369049, 331.22128)
+metadata/solid = true
+
+[node name="tent5" type="Node3D" parent="SiegeCamp" unique_id=2142577704 instance=ExtResource("29_sm6fg")]
+transform = Transform3D(-0.23927008, 0, 0.97095305, 0, 1, 0, -0.97095305, 0, -0.23927008, 23.606867, 11.5466795, 341.87885)
+metadata/solid = true
+
+[node name="tent6" type="Node3D" parent="SiegeCamp" unique_id=2133118905 instance=ExtResource("29_sm6fg")]
+transform = Transform3D(-0.90930635, 0, 0.41612732, 0, 1, 0, -0.41612732, 0, -0.90930635, 43.81716, 11.538652, 342.61642)
+metadata/solid = true
+
+[node name="tent7" type="Node3D" parent="SiegeCamp" unique_id=1441430496 instance=ExtResource("29_sm6fg")]
+transform = Transform3D(0.9515955, 0, 0.30735317, 0, 1, 0, -0.30735317, 0, 0.9515955, 63.033764, 16.353748, 343.4662)
+metadata/solid = true
+
+[node name="Stones_80kg" type="Node3D" parent="SiegeCamp" unique_id=242873046 groups=["ammo_pile"]]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 44.420563, 11.5885105, 296.25616)
+metadata/kg = 80.0
+
+[node name="Stone0" type="MeshInstance3D" parent="SiegeCamp/Stones_80kg" unique_id=1165970942]
+transform = Transform3D(-0.31079134, 0.20870249, 0.1225057, 0, 0.19939916, -0.3396993, -0.24200079, -0.26802778, -0.15732889, -0.20088798, 0.18119308, -0.20088798)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone1" type="MeshInstance3D" parent="SiegeCamp/Stones_80kg" unique_id=886580062]
+transform = Transform3D(-0.10379022, -0.11633544, 0.36173096, -0.28400248, -0.22537051, -0.15396872, 0.25243974, -0.30137992, -0.024494408, 0.20088798, 0.18119308, -0.20088798)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone2" type="MeshInstance3D" parent="SiegeCamp/Stones_80kg" unique_id=2017093334]
+transform = Transform3D(-0.32676426, -0.20648871, -0.075783804, -0.103200175, 0.02407696, 0.37937537, -0.19424342, 0.3345719, -0.07407288, -0.20088798, 0.18119308, 0.20088798)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone3" type="MeshInstance3D" parent="SiegeCamp/Stones_80kg" unique_id=811274123]
+transform = Transform3D(0.35467997, 0.17045002, 0.017451642, 0.16662131, -0.35246795, 0.056207936, 0.039938733, -0.0432295, -0.38947624, 0.20088798, 0.18119308, 0.20088798)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone4" type="MeshInstance3D" parent="SiegeCamp/Stones_80kg" unique_id=482348695]
+transform = Transform3D(-0.08828542, 0.383853, -0.004266855, -0.0024370335, -0.0049385987, -0.3938595, -0.38386893, -0.08825038, 0.0034817867, 0, 0.43722677, 0)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone5" type="MeshInstance3D" parent="SiegeCamp/Stones_80kg" unique_id=978512716]
+transform = Transform3D(0.030725982, 0.06969615, -0.38646343, 0.38249403, 0.08248149, 0.045285385, 0.08893748, -0.37880716, -0.061244372, 0, 0.18119308, -0.44195357)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone6" type="MeshInstance3D" parent="SiegeCamp/Stones_80kg" unique_id=126826869]
+transform = Transform3D(-0.3700862, -0.12461545, -0.051602703, -0.07366224, 0.06050085, 0.38218996, -0.112985514, 0.36873606, -0.0801476, 0, 0.18119308, 0.44195357)
+mesh = ExtResource("30_b17eg")
+
+[node name="@Label3D@2" type="Label3D" parent="SiegeCamp/Stones_80kg" unique_id=771448919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.090847, 0)
+pixel_size = 0.004
+billboard = 1
+text = "80 kg"
+font_size = 64
+
+[node name="Stones_120kg" type="Node3D" parent="SiegeCamp" unique_id=1457707695 groups=["ammo_pile"]]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 43.9943, 11.5885105, 292.48013)
+metadata/kg = 120.0
+
+[node name="Stone0" type="MeshInstance3D" parent="SiegeCamp/Stones_120kg" unique_id=859303387]
+transform = Transform3D(-0.37755466, -0.24648899, -0.0026612934, 0, 0.004868002, -0.4508744, 0.24650337, -0.37753263, -0.004076146, -0.22995934, 0.2074143, -0.22995934)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone1" type="MeshInstance3D" parent="SiegeCamp/Stones_120kg" unique_id=1249014802]
+transform = Transform3D(0.28148797, -0.33242667, 0.11648384, -0.35072953, -0.27832183, 0.053265277, 0.032630682, -0.123858444, -0.432326, 0.22995934, 0.2074143, -0.22995934)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone2" type="MeshInstance3D" parent="SiegeCamp/Stones_120kg" unique_id=344020927]
+transform = Transform3D(-0.3342874, 0.28603575, 0.09872624, 0.10762049, -0.025108235, 0.4371485, 0.2828094, 0.34765577, -0.04965604, -0.22995934, 0.2074143, 0.22995934)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone3" type="MeshInstance3D" parent="SiegeCamp/Stones_120kg" unique_id=1693888029]
+transform = Transform3D(0.083561905, 0.21022844, -0.3900421, 0.17918588, -0.3790468, -0.16591364, -0.40524223, -0.12425349, -0.15378962, 0.22995934, 0.2074143, 0.22995934)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone4" type="MeshInstance3D" parent="SiegeCamp/Stones_120kg" unique_id=280795606]
+transform = Transform3D(-0.43976843, 0.06470614, -0.075685225, 0.096713185, 0.1959873, -0.3943944, -0.02370012, -0.4008909, -0.20502734, 0, 0.5004997, 0)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone5" type="MeshInstance3D" parent="SiegeCamp/Stones_120kg" unique_id=1630894637]
+transform = Transform3D(0.20656887, -0.362886, -0.17016013, 0.3547926, 0.07650791, 0.26754475, -0.18644826, -0.25645995, 0.32058817, 0, 0.2074143, -0.5059106)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone6" type="MeshInstance3D" parent="SiegeCamp/Stones_120kg" unique_id=1383228903]
+transform = Transform3D(-0.17584287, 0.28382483, -0.30304152, -0.24116321, 0.19807407, 0.32545108, 0.33798078, 0.28900096, 0.07455788, 0, 0.2074143, 0.5059106)
+mesh = ExtResource("30_b17eg")
+
+[node name="@Label3D@3" type="Label3D" parent="SiegeCamp/Stones_120kg" unique_id=1508437754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.176351, 0)
+pixel_size = 0.004
+billboard = 1
+text = "120 kg"
+font_size = 64
+
+[node name="Stones_160kg" type="Node3D" parent="SiegeCamp" unique_id=1364965616 groups=["ammo_pile"]]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 43.56804, 11.5885105, 288.70413)
+metadata/kg = 160.0
+
+[node name="Stone0" type="MeshInstance3D" parent="SiegeCamp/Stones_160kg" unique_id=17666156]
+transform = Transform3D(0.12163266, -0.42010286, 0.23454915, 0, -0.24192779, -0.4333188, 0.4811442, 0.106201485, -0.059293736, -0.253103, 0.22828898, -0.253103)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone1" type="MeshInstance3D" parent="SiegeCamp/Stones_160kg" unique_id=1960876179]
+transform = Transform3D(-0.019330548, -0.36991823, -0.33027425, -0.31218392, -0.2477339, 0.29574203, -0.38530734, 0.21927756, -0.22304665, 0.253103, 0.22828898, -0.253103)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone2" type="MeshInstance3D" parent="SiegeCamp/Stones_160kg" unique_id=1710463202]
+transform = Transform3D(0.15860961, 0.46795166, -0.04645916, 0.33561334, -0.07829976, 0.3571093, 0.32939476, -0.14554934, -0.3414802, -0.253103, 0.22828898, 0.253103)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone3" type="MeshInstance3D" parent="SiegeCamp/Stones_160kg" unique_id=1384672534]
+transform = Transform3D(-0.44888297, 0.066196054, -0.20103836, 0.13237217, -0.28001788, -0.38776517, -0.16515432, -0.40435418, 0.23561826, 0.253103, 0.22828898, 0.253103)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone4" type="MeshInstance3D" parent="SiegeCamp/Stones_160kg" unique_id=968817385]
+transform = Transform3D(-0.10361979, -0.23558807, -0.4243294, 0.18782336, 0.38062018, -0.2571865, 0.44752604, -0.21429132, 0.009690411, 0, 0.55087125, 0)
+mesh = ExtResource("30_b17eg")
+
+[node name="Stone5" type="MeshInstance3D" parent="SiegeCamp/Stones_160kg" unique_id=1923270530]
+transform = Transform3D(-0.22679798, -0.41967115, 0.13686866, 0.19585396, 0.042234194, 0.45403934, -0.3955984, 0.26150838, 0.14631976, 0, 0.22828898, -0.5568266)
+mesh = ExtResource("31_ntx8l")
+
+[node name="Stone6" type="MeshInstance3D" parent="SiegeCamp/Stones_160kg" unique_id=91052309]
+transform = Transform3D(0.3040347, 0.38992852, -0.04257794, -0.36788967, 0.30215803, 0.14018556, 0.13606746, -0.054318666, 0.47416177, 0, 0.22828898, 0.5568266)
+mesh = ExtResource("30_b17eg")
+
+[node name="@Label3D@4" type="Label3D" parent="SiegeCamp/Stones_160kg" unique_id=2121790025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2444206, 0)
+pixel_size = 0.004
+billboard = 1
+text = "160 kg"
+font_size = 64
+
+[node name="Soldier0" type="Node3D" parent="SiegeCamp" unique_id=1415790949 instance=ExtResource("32_uatky")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 42.710285, 11.8385105, 306.51273)
+script = ExtResource("33_rqtf5")
+mode = "wheel"
+face = 3.254002991323149
+
+[node name="Soldier1" type="Node3D" parent="SiegeCamp" unique_id=1461440825 instance=ExtResource("32_uatky")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 26.059862, 11.5885105, 292.2907)
+script = ExtResource("33_rqtf5")
+face = 3.254002991323149
+
+[node name="Soldier2" type="Node3D" parent="SiegeCamp" unique_id=1272179556 instance=ExtResource("32_uatky")]
+transform = Transform3D(0.91615736, 0, 0.40081874, 0, 1, 0, -0.40081874, 0, 0.91615736, 50.260784, 11.5885105, 301.63498)
+script = ExtResource("33_rqtf5")
+face = 3.5540029913231495
+
+[node name="Soldier3" type="Node3D" parent="SiegeCamp" unique_id=909945740 instance=ExtResource("32_uatky")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 37.35923, 11.572232, 280.95166)
+script = ExtResource("33_rqtf5")
+face = 3.254002991323149
+
+[node name="Soldier4" type="Node3D" parent="SiegeCamp" unique_id=1560069724 instance=ExtResource("32_uatky")]
+transform = Transform3D(-0.9936886, 0, -0.1121738, 0, 1, 0, 0.1121738, 0, -0.9936886, 37.711105, 11.5885105, 324.18506)
+script = ExtResource("33_rqtf5")
+face = 6.395595644912943
+
+[node name="Soldier5" type="Node3D" parent="SiegeCamp" unique_id=1002491473 instance=ExtResource("32_uatky")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 14.34407, 10.717721, 286.56882)
+script = ExtResource("33_rqtf5")
+mode = "patrol"
+waypoints = [Vector3(14.34407, 10.717721, 286.56882), Vector3(58.06637, 11.562154, 281.63315), Vector3(64.092, 14.833515, 317.1816), Vector3(18.382326, 11.587757, 322.34158)]
+
+[node name="Soldier6" type="Node3D" parent="SiegeCamp" unique_id=543061141 instance=ExtResource("32_uatky")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 58.578564, 12.808603, 321.8294)
+script = ExtResource("33_rqtf5")
+mode = "patrol"
+waypoints = [Vector3(58.578564, 12.808603, 321.8294), Vector3(24.568806, 11.5885105, 323.65594), Vector3(19.535814, 11.381883, 350.38922), Vector3(65.69418, 18.481014, 349.20398)]
+
+[node name="Soldier7" type="Node3D" parent="SiegeCamp" unique_id=911299805 instance=ExtResource("32_uatky")]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 22.549679, 11.5885105, 305.76953)
+script = ExtResource("33_rqtf5")
+mode = "patrol"
+waypoints = [Vector3(22.549679, 11.5885105, 305.76953), Vector3(24.12011, 11.5885105, 319.68118), Vector3(55.918144, 11.678186, 316.0916), Vector3(54.34771, 11.588589, 302.17996)]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1073334085]
+transform = Transform3D(0.9936886, 0, 0.11217375, 0, 1, 0, -0.11217375, 0, 0.9936886, 28.752031, 12.5885105, 316.13925)
+script = ExtResource("34_1vm84")
+
+[node name="Collision" type="CollisionShape3D" parent="Player" unique_id=624056422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_wy5fy")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=538639539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=587344037]
+current = true
+far = 3000.0
+
+[node name="SiegeGame" type="Node" parent="." unique_id=1971169733]
+script = ExtResource("35_wu3dr")

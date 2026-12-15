@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/rocks/boulder_round_albedo.jpg" id="1_awiuk"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/stone_a_normal.png" id="2_rpdpe"]
+
+[resource]
+resource_name = "stone_a"
+albedo_color = Color(0.74, 0.8, 0.98, 1)
+albedo_texture = ExtResource("1_awiuk")
+normal_enabled = true
+normal_scale = 1.1
+normal_texture = ExtResource("2_rpdpe")
+ao_enabled = true
+ao_light_affect = 0.3
+texture_filter = 5

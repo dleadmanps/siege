@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/models/rocks/rock.gdshader" id="1_4nlf1"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/river_rock_albedo.jpg" id="2_xh8rf"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/river_rock_arm.jpg" id="3_on50y"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/river_rock_normal.png" id="4_eymq0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4nlf1")
+shader_parameter/albedo_tex = ExtResource("2_xh8rf")
+shader_parameter/normal_tex = ExtResource("4_eymq0")
+shader_parameter/arm_tex = ExtResource("3_on50y")
+shader_parameter/tint = Color(0.98, 0.98, 0.97, 1)
+shader_parameter/saturation = 0.55
+shader_parameter/brightness = 0.82
+shader_parameter/normal_strength = null
+shader_parameter/ao_strength = null
+shader_parameter/roughness_scale = null
+shader_parameter/roughness_floor = null
+shader_parameter/wet_level = null
+shader_parameter/wet_band = null
+shader_parameter/wet_darken = 0.55
+shader_parameter/wet_roughness = null
+shader_parameter/base_grime = null

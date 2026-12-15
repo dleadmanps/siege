@@ -1,0 +1,25 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Reference images pulled for inspiration: third-party, not ours to redistribute
+references/
+# High-poly sculpt sources (hundreds of MB; rebuilt by tools/crusader/ and tools/build_*.py)
+assets_src/
+# Raw downloads the fetch/build scripts cache
+tools/_rocks_raw/
+tools/_spruce_raw/
+__pycache__/
+*.blend1
+# Kept out of the public repo: the corvette is based on a franchise ship design, and the
+# turbolaser sounds were cut from a third-party reel. The game runs without them.
+world/corvette.gd
+world/corvette.gd.uid
+assets/models/corvette.glb
+assets/models/corvette.glb.import
+assets/sounds/turbolaser_*
+tools/build_corvette.py
+tools/render_corvette.py
+tools/slice_turbolaser.py
+tools/dev/corvetteshot.gd*
+tools/dev/strikeshot.gd*

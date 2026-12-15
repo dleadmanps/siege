@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/foliage.gdshader" id="1_yy3qa"]
+[ext_resource type="Texture2D" path="res://assets/textures/spruce/spruce_impostor_albedo.png" id="2_8byv6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yy3qa")
+shader_parameter/albedo_tex = ExtResource("2_8byv6")
+shader_parameter/use_normal_map = false
+shader_parameter/normal_depth = null
+shader_parameter/alpha_cut = null
+shader_parameter/coverage_boost = null
+shader_parameter/young_tint = null
+shader_parameter/old_tint = null
+shader_parameter/tree_tint_variation = null
+shader_parameter/ao_strength = null
+shader_parameter/brightness = 0.78
+shader_parameter/saturation = 0.85
+shader_parameter/view_normal = 0.75
+shader_parameter/backlight_color = null
+shader_parameter/backlight_strength = null
+shader_parameter/tree_height = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_direction = null
+shader_parameter/flutter = 0.0

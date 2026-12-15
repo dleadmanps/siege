@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/models/rocks/rock.gdshader" id="1_jhfio"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/boulder_block_albedo.jpg" id="2_qmg4p"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/boulder_block_arm.jpg" id="3_7fb2f"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/boulder_block_normal.png" id="4_fv801"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jhfio")
+shader_parameter/albedo_tex = ExtResource("2_qmg4p")
+shader_parameter/normal_tex = ExtResource("4_fv801")
+shader_parameter/arm_tex = ExtResource("3_7fb2f")
+shader_parameter/tint = Color(1, 0.99, 0.97, 1)
+shader_parameter/saturation = 0.55
+shader_parameter/brightness = 0.88
+shader_parameter/normal_strength = null
+shader_parameter/ao_strength = null
+shader_parameter/roughness_scale = null
+shader_parameter/roughness_floor = null
+shader_parameter/wet_level = null
+shader_parameter/wet_band = null
+shader_parameter/wet_darken = 0.5
+shader_parameter/wet_roughness = null
+shader_parameter/base_grime = null
